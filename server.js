@@ -35,6 +35,13 @@ app.post("/pick", (req, res) => {
   res.json({ success: true, winner, remaining: participants });
 });
 
+app.post("/delete", (req, res) => {
+  const { name } = req.body;
+  participants = participants.filter(p => p !== name);
+  res.send({ success: true, participants });
+});
+
+
 // Reset for the next month
 app.post("/reset", (req, res) => {
   participants = [];
